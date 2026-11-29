@@ -12,6 +12,7 @@ async function main(){
   vm.runInContext(read('public/app.js').replace(/\nrestoreLogin\(\);\s*$/,'\n'),context);
   let muted=false,writes=0;
   context.mockApi=async(url,options)=>{
+    url=new URL(url,'https://retone.test/').pathname;
     if(url.endsWith('/messages'))return[];
     if(url.endsWith('/notifications')&&options?.method==='PATCH'){writes++;muted=JSON.parse(options.body).notifications_muted;return{notifications_muted:muted};}
     if(url==='/api/notifications/read')return{read:0};
