@@ -21,7 +21,7 @@ The web service worker rechecks the current cookie and intended recipient before
 
 ## Android release
 
-Android 1.2.0 (version code 3) adds Firebase Messaging to the existing System WebView app. The new package must be installed once; web features continue updating from the server afterward. The application ID and original release-signing certificate must stay unchanged.
+Android 1.2.1 (version code 4) includes Firebase Messaging and the supplied official logo in the existing System WebView app. Install this package to update the launcher icon; web features continue updating from the server afterward. The application ID and original release-signing certificate must stay unchanged.
 
 The `Build Android push app` workflow builds an **unsigned** release using Gradle 8.13, AGP 8.13.0 and Firebase Messaging 25.1.0. No release private key enters CI. Download its `Retone-Android-unsigned` artifact and sign locally:
 
@@ -31,7 +31,7 @@ python apps/build_apps.py --only android --unsigned PATH_TO_UNSIGNED_APK
 
 The signer verifies the old certificate fingerprint, APK identity, Firebase configuration and package integrity before updating `public/downloads/InstallRetone.apk` and its checksum manifest. Keep `.local/retone-release.jks` and `.local/android-signing.json` private and backed up.
 
-For the prepared 1.2.0 CI build already restored under `build/`, Windows users without the SDK can run `apps/FinishAndroidPush.cmd` from their normal command prompt. The helper checks the exact unsigned build hash, obtains Build Tools 36.0.0 from Google's HTTPS SDK repository, checks its advertised archive size and checksum, then invokes the same local signer. Tools stay in `.local/android-sdk`; existing system tools and signing keys are preserved. It does not upload credentials or the package. This helper requires a network-enabled local terminal; the agent sandbox may block the download.
+For the prepared 1.2.1 CI build already restored under `build/`, Windows users without the SDK can run `apps/FinishAndroidPush.cmd` from their normal command prompt. The helper checks the exact unsigned build hash, obtains Build Tools 36.0.0 from Google's HTTPS SDK repository, checks its advertised archive size and checksum, then invokes the same local signer. Tools stay in `.local/android-sdk`; existing system tools and signing keys are preserved. It does not upload credentials or the package. This helper requires a network-enabled local terminal; the agent sandbox may block the download.
 
 ## Verification
 

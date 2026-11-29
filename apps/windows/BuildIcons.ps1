@@ -11,13 +11,25 @@ try {
         $bitmap = New-Object Drawing.Bitmap $size,$size
         $graphics = [Drawing.Graphics]::FromImage($bitmap)
         try {
-            $graphics.Clear([Drawing.Color]::FromArgb(247,240,229))
+            $graphics.Clear([Drawing.Color]::Black)
             $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-            $graphics.DrawImage($source, [Drawing.Rectangle]::new([int]($size * .18),[int]($size * .18),[int]($size * .64),[int]($size * .64)))
+            $scale = [Math]::Min($size / $source.Width, $size / $source.Height)
+            $width = [int][Math]::Round($source.Width * $scale)
+            $height = [int][Math]::Round($source.Height * $scale)
+            $graphics.DrawImage($source, [Drawing.Rectangle]::new([int](($size - $width) / 2),[int](($size - $height) / 2),$width,$height))
             $bitmap.Save($destination, [Drawing.Imaging.ImageFormat]::Png)
         } finally { $graphics.Dispose(); $bitmap.Dispose() }
     }
-    $iconBitmap = New-Object Drawing.Bitmap $source,256,256
+    $iconBitmap = New-Object Drawing.Bitmap 256,256
+    $iconGraphics = [Drawing.Graphics]::FromImage($iconBitmap)
+    try {
+        $iconGraphics.Clear([Drawing.Color]::Black)
+        $iconGraphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $scale = [Math]::Min(256 / $source.Width, 256 / $source.Height)
+        $width = [int][Math]::Round($source.Width * $scale)
+        $height = [int][Math]::Round($source.Height * $scale)
+        $iconGraphics.DrawImage($source, [Drawing.Rectangle]::new([int]((256 - $width) / 2),[int]((256 - $height) / 2),$width,$height))
+    } finally { $iconGraphics.Dispose() }
     try {
         $pngStream = New-Object IO.MemoryStream
         try {

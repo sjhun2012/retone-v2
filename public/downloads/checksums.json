@@ -4,18 +4,18 @@
   "update_mode": "live-web; reopen or refresh after deployment",
   "windows": {
     "file": "InstallRetone.exe",
-    "bytes": 124416,
-    "sha256": "82a43d9210b16011c7e3090c5b5baf32527530f4c10ca4fc767789fd46480763",
-    "version": "1.1.0",
+    "bytes": 113664,
+    "sha256": "38e5bd7dd130b8b392cc3f6f6fd786da97eea3594c5fac2488d03706e7da9a33",
+    "version": "1.1.1",
     "signed": false,
     "protocol": "retone://friend?code=ABC123"
   },
   "android": {
     "file": "InstallRetone.apk",
-    "bytes": 869502,
-    "sha256": "3f0bfb9ca698646a6493b8fd2f7f16a97390d77827afb43d2bd39813f1f90038",
-    "version": "1.2.0",
-    "version_code": 3,
+    "bytes": 873598,
+    "sha256": "fbae576dea118b01f505a696cb6c0ea918405c83b548836eac48e664ed0f6615",
+    "version": "1.2.1",
+    "version_code": 4,
     "engine": "Android System WebView",
     "package": "com.retone.app",
     "certificate_sha256": "E9:77:CB:7F:0C:E1:B9:09:64:40:90:AB:8D:E4:84:A9:FC:63:90:44:4D:95:7C:45:16:0D:E4:61:6C:A4:31:92"

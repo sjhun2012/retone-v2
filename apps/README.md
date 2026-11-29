@@ -40,3 +40,8 @@ The builder checks Windows link-policy rejection cases, embedded installer extra
 Keep `.local/retone-release.jks` and `.local/android-signing.json` private and backed up. Never publish them. Losing the original key prevents updates of installed Android packages. Android 1.2 uses versionCode 3; increase it for future native releases. Windows installer remains unsigned. Google Play/App Store registration is not configured.
 
 CI runs the existing server/frontend checks, invite/prompt/download-button and notification-port tests, native origin-policy tests, and a real jsQR decode of the server's generated SVG using a local test account/database. The post-deploy workflow checks live static files, canonical asset links, API health and exact installer hashes. Package tests are not physical-device, camera, microphone, or OS link-dispatch tests; do not claim device coverage without actually running it.
+
+
+## Official app logo
+
+The user-provided original is apps/shared/icon.png. Windows 1.1.1 and Android 1.2.1 (code 4) use the same artwork. BuildIcons.ps1 preserves its aspect ratio when creating web and installed app icons.
