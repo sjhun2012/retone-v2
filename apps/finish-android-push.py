@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / '.local'
 VERSION = '36.0.0'
 ORIGIN = 'https://dl.google.com/android/repository/'
-EXPECTED_UNSIGNED = '9159c7400b0927e97bc842a3bc3dfbbff87c6226337b61522fc880601f93388f'
+EXPECTED_UNSIGNED = '98827b11f1b253db30dd617fe48a8a11db6387f7567e2c10ba3eea58cf48be66'
 
 
 def digest(path, algorithm='sha256'):
