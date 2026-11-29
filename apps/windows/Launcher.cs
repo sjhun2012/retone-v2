@@ -7,7 +7,7 @@ using System.Reflection;
 #if !INSTALLER
 [assembly: AssemblyTitle("Re:tone")]
 [assembly: AssemblyProduct("Re:tone")]
-[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.1.2.0")]
 #endif
 internal static class Launcher {
     internal const string AppUrl = "https://retone-v2-mygr.onrender.com/?source=desktop";

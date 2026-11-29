@@ -15,7 +15,8 @@ async function main(){
   assert.equal(vm.runInContext("isRoomMuted('room-a')",context),true);
   assert.equal(vm.runInContext("isRoomMuted('room-b')",context),false);
   assert.equal(dom.window.document.querySelector('small').hidden,false);
-  assert.match(dom.window.document.querySelector('button').textContent,/켜기/);
+  assert.equal(dom.window.document.querySelector('button').textContent,'알림 꺼짐');
+  assert.equal(dom.window.document.querySelector('button').getAttribute('aria-pressed'),'false');
   fail=true;await vm.runInContext('toggleRoomMute()',context);
   assert.equal(vm.runInContext("isRoomMuted('room-a')",context),true,'failed saves must preserve the active mute');assert.equal(alerts.length,1);
   fail=false;const unmute=vm.runInContext('toggleRoomMute()',context);resolveRequest();await unmute;

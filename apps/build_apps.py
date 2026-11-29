@@ -46,7 +46,7 @@ def windows():
     run([csc,'/nologo','/target:exe','/out:'+str(policy_test),policy,ROOT/'tests/WindowsLinkPolicyTests.cs'])
     run([policy_test])
     readme = BUILD / 'README.txt'
-    readme.write_text('Re:tone 1.1.1\n\n인터넷 연결과 Microsoft Edge 또는 Google Chrome이 필요합니다.\n기존 Re:tone 웹사이트를 전용 앱 창으로 엽니다.\n웹 기능 변경은 배포 후 앱을 다시 열거나 새로고침할 때 반영됩니다.\n초대 링크를 앱으로 열도록 retone URL 연결을 등록합니다.\n\n공식 사이트: https://retone-v2-mygr.onrender.com/\n설치 파일: InstallRetone.exe\n표시 이름: Re:tone (파일/바로가기는 Retone)\n제공해 주신 공식 Re:tone 로고를 사용합니다.\n\nWindows 설정 > 앱에서 Re:tone을 제거할 수 있습니다.\n제거 후에도 서버 계정과 대화 및 별도 브라우저 프로필은 보존됩니다.\n', encoding='utf-8-sig')
+    readme.write_text('Re:tone 1.1.2\n\n인터넷 연결과 Microsoft Edge 또는 Google Chrome이 필요합니다.\n기존 Re:tone 웹사이트를 전용 앱 창으로 엽니다.\n웹 기능 변경은 배포 후 앱을 다시 열거나 새로고침할 때 반영됩니다.\n초대 링크를 앱으로 열도록 retone URL 연결을 등록합니다.\n\n공식 사이트: https://retone-v2-mygr.onrender.com/\n설치 파일: InstallRetone.exe\n표시 이름: Re:tone (파일/바로가기는 Retone)\n제공해 주신 공식 Re:tone 로고를 사용합니다.\n\nWindows 설정 > 앱에서 Re:tone을 제거할 수 있습니다.\n제거 후에도 서버 계정과 대화 및 별도 브라우저 프로필은 보존됩니다.\n', encoding='utf-8-sig')
     payloads = {'Retone.exe':launcher, 'app.ico':BUILD/'app.ico', 'Uninstall.ps1':ROOT/'apps/windows/Uninstall.ps1', 'README.txt':readme}
     uninstall = BUILD / 'Uninstall.ps1'
     uninstall.write_text(payloads['Uninstall.ps1'].read_text(encoding='utf-8'), encoding='utf-8-sig')
@@ -64,7 +64,7 @@ def windows():
     run([target, '/verify-shortcut', extracted/'Retone.lnk'])
     assert (extracted/'Retone.lnk').stat().st_size > 0, 'Windows shortcut creation failed'
     run([extracted/'Retone.exe', '/verify'])
-    return {'file':target.name, 'bytes':target.stat().st_size, 'sha256':sha(target), 'version':'1.1.1', 'signed':False, 'protocol':'retone://friend?code=ABC123'}
+    return {'file':target.name, 'bytes':target.stat().st_size, 'sha256':sha(target), 'version':'1.1.2', 'signed':False, 'protocol':'retone://friend?code=ABC123'}
 
 
 def dependency(group, artifact, version):

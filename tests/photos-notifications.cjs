@@ -61,7 +61,7 @@ async function notices(){
   assert.equal(dom.window.localStorage.getItem('retone-notification-cursor:alice'),'0');
   feed={notifications:[{id:1,kind:'friend_request',title:'친구 요청',body:'Bob',read:false}],cursor:1,unread:1};
   dom.window.retoneNotifications.refresh();await flush();assert.equal(shown.length,1);
-  assert.equal(shown[0].options.tag,'retone-event-1');assert.ok(dom.window.document.querySelector('[data-retone-notifications]'));
+  assert.equal(shown[0].options.tag,'retone-event-1');assert.equal(dom.window.document.querySelector('[data-retone-notifications]'),null);
   dom.window.retoneNotifications.refresh();await flush();assert.equal(shown.length,1);
   feed={notifications:[{id:2,kind:'friend_accepted',title:'친구 요청 수락',body:'Bob',read:false}],cursor:2,unread:2};
   dom.window.retoneNotifications.refresh();await flush();assert.equal(shown.length,2);
