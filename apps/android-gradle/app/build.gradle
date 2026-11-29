@@ -19,7 +19,7 @@ android {
     namespace 'com.retone.app'
     compileSdk 36
     buildToolsVersion '36.0.0'
-    defaultConfig { applicationId 'com.retone.app'; minSdk 26; targetSdk 36; versionCode 3; versionName '1.2.0' }
+    defaultConfig { applicationId 'com.retone.app'; minSdk 26; targetSdk 36; versionCode 4; versionName '1.2.1' }
     sourceSets {
         main {
             java.srcDirs = [nativeRoot]

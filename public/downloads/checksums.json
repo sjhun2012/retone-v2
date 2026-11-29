@@ -4,9 +4,9 @@
   "update_mode": "live-web; reopen or refresh after deployment",
   "windows": {
     "file": "InstallRetone.exe",
-    "bytes": 124416,
-    "sha256": "82a43d9210b16011c7e3090c5b5baf32527530f4c10ca4fc767789fd46480763",
-    "version": "1.1.0",
+    "bytes": 113664,
+    "sha256": "38e5bd7dd130b8b392cc3f6f6fd786da97eea3594c5fac2488d03706e7da9a33",
+    "version": "1.1.1",
     "signed": false,
     "protocol": "retone://friend?code=ABC123"
   },

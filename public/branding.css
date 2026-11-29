@@ -1,0 +1,2 @@
+.brand::before,.auth-brand::before{content:"";display:inline-block;width:42px;height:42px;margin-right:10px;vertical-align:middle;background:#000 url('/icons/app-192.png?v=official-20261129') center/contain no-repeat;border-radius:8px;letter-spacing:normal}
+@media(max-width:600px){.brand::before,.auth-brand::before{width:36px;height:36px;margin-right:8px}}
