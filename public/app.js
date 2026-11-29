@@ -269,8 +269,8 @@ function setRoomMutedState(id, muted) {
   if (muted) rooms.add(id); else rooms.delete(id);
   data.muted_rooms = [...rooms];
   document.querySelectorAll('[data-room-mute]').forEach(button => {
-    button.textContent = isRoomMuted(roomId) ? '이 채팅방 알림 켜기' : '이 채팅방 알림 끄기';
-    button.setAttribute('aria-pressed', String(isRoomMuted(roomId)));
+    button.textContent = isRoomMuted(roomId) ? '알림 꺼짐' : '알림 켜짐';
+    button.setAttribute('aria-pressed', String(!isRoomMuted(roomId)));
   });
   document.querySelectorAll('[data-room-muted-indicator]').forEach(label => {
     label.hidden = !isRoomMuted(label.dataset.roomMutedIndicator);
@@ -408,7 +408,7 @@ async function openRoom(id) {
       item.room_id === id &&
       (item.has_conflict || aiDetails()["대화 흐름 요약"] === "항상"),
   );
-  app.innerHTML = `<main class="layout">${rail()}<section class="chat"><header class="head"><button class="back-button" title="채팅 목록으로" aria-label="채팅 목록으로" onclick="home()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h9"/></svg></button><span class="room-head-avatar avatar">${avatarContent(room.name, room.avatar_url)}</span><div class="room-title"><h1>${esc(room.name)} <small data-room-muted-indicator="${escAttr(id)}" ${isRoomMuted(id) ? "" : "hidden"} aria-label="알림 꺼짐">🔕</small></h1>${room.members >= 3 ? `<span class="room-participants">참여자 ${room.members}명</span>` : ""}<span class="room-slot" id="pulse-slot">${conversationPulse()}</span></div><div class="chat-actions"><button class="chat-primary-action" title="친구 초대" aria-label="친구 초대" onclick="inviteFriends()">＋</button><button class="chat-primary-action" title="AI 도움받기" aria-label="AI 도움받기" onclick="openAiHelp()">✦</button><button class="chat-secondary-action" title="약속 잡기" aria-label="약속 잡기" onclick="newAppointment()">◷</button><button class="chat-secondary-action" title="공동 확인" aria-label="공동 확인" onclick="newAgreement()">✓</button><button class="chat-secondary-action" title="회고 카드" aria-label="회고 카드" onclick="newReflection()">↻</button><button class="chat-secondary-action" title="채팅방 설정" aria-label="채팅방 설정" onclick="roomSettings()">⚙</button><button class="chat-more-action" title="더 보기" aria-label="더 보기" onclick="openChatMore()">⋯</button></div></header><section class="messages" id="messages" data-room="${escAttr(id)}">${messages.map(view).join("")}<template id="message-end"></template><div id="typing-status" class="typing-bubble" role="status" aria-live="polite"></div><div class="room-slot" id="alignment-slot">${alignmentCard(messages)}</div><div class="room-slot" id="appointments-slot">${appointments.map(viewAppointment).join("")}</div><div class="room-slot" id="reflections-slot">${reflections.map(viewReflection).join("")}</div><div class="room-slot" id="agreements-slot">${agreementMarkup(id)}</div></section><form class="sendbar" onsubmit="send(event)"><span id="reply-slot" class="room-slot">${replyComposer()}</span><button type="button" class="intent-button" title="의도 표시" onclick="chooseIntent()">${selectedIntent ? "◎" : "＋"}</button><label class="image-upload" title="사진 보내기" aria-label="사진 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m5.5 17 4.5-4 3.2 2.7 2.4-2 2.9 3.3"/></svg><input hidden type="file" accept="image/*" onchange="sendImage(this)"></label><input id="text" placeholder="메시지를 입력하세요" autocomplete="off" oninput="onChatTyping(this.value)" onblur="stopTyping()"><span id="ai-status" class="ai-status"></span><button>↑</button></form></section></main>`;
+  app.innerHTML = `<main class="layout">${rail()}<section class="chat"><header class="head"><button class="back-button" title="채팅 목록으로" aria-label="채팅 목록으로" onclick="home()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h9"/></svg></button><span class="room-head-avatar avatar">${avatarContent(room.name, room.avatar_url)}</span><div class="room-title"><h1>${esc(room.name)} <small data-room-muted-indicator="${escAttr(id)}" ${isRoomMuted(id) ? "" : "hidden"} aria-label="알림 꺼짐">🔕</small></h1>${room.members >= 3 ? `<span class="room-participants">참여자 ${room.members}명</span>` : ""}<span class="room-slot" id="pulse-slot">${conversationPulse()}</span></div><div class="chat-actions"><button type="button" class="room-notification-toggle" data-room-mute aria-pressed="${!isRoomMuted(id)}" title="이 채팅방 알림" onclick="toggleRoomMute()">${isRoomMuted(id) ? "알림 꺼짐" : "알림 켜짐"}</button><button class="chat-primary-action" title="친구 초대" aria-label="친구 초대" onclick="inviteFriends()">＋</button><button class="chat-primary-action" title="AI 도움받기" aria-label="AI 도움받기" onclick="openAiHelp()">✦</button><button class="chat-secondary-action" title="약속 잡기" aria-label="약속 잡기" onclick="newAppointment()">◷</button><button class="chat-secondary-action" title="공동 확인" aria-label="공동 확인" onclick="newAgreement()">✓</button><button class="chat-secondary-action" title="회고 카드" aria-label="회고 카드" onclick="newReflection()">↻</button><button class="chat-secondary-action" title="채팅방 설정" aria-label="채팅방 설정" onclick="roomSettings()">⚙</button><button class="chat-more-action" title="더 보기" aria-label="더 보기" onclick="openChatMore()">⋯</button></div></header><section class="messages" id="messages" data-room="${escAttr(id)}">${messages.map(view).join("")}<template id="message-end"></template><div id="typing-status" class="typing-bubble" role="status" aria-live="polite"></div><div class="room-slot" id="alignment-slot">${alignmentCard(messages)}</div><div class="room-slot" id="appointments-slot">${appointments.map(viewAppointment).join("")}</div><div class="room-slot" id="reflections-slot">${reflections.map(viewReflection).join("")}</div><div class="room-slot" id="agreements-slot">${agreementMarkup(id)}</div></section><form class="sendbar" onsubmit="send(event)"><span id="reply-slot" class="room-slot">${replyComposer()}</span><button type="button" class="intent-button" title="의도 표시" onclick="chooseIntent()">${selectedIntent ? "◎" : "＋"}</button><label class="image-upload" title="사진 보내기" aria-label="사진 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m5.5 17 4.5-4 3.2 2.7 2.4-2 2.9 3.3"/></svg><input hidden type="file" accept="image/*" onchange="sendImage(this)"></label><input id="text" placeholder="메시지를 입력하세요" autocomplete="off" oninput="onChatTyping(this.value)" onblur="stopTyping()"><span id="ai-status" class="ai-status"></span><button>↑</button></form></section></main>`;
   document.querySelector(".chat > .head")?.insertAdjacentHTML(
     "afterend",
     `<div class="appointment-notice-slot" id="appointment-notice-slot">${agreementNotice(id)}${appointmentNotice(appointments)}</div>`,
@@ -968,7 +968,7 @@ function roomSettings() {
     ["image", "사진 안전 안내"],
   ];
   popup(
-    `<div class="room-ai-settings"><span>이 채팅방만</span><h2>AI 도움 범위</h2><p>친한 친구 방은 최소 개입으로 두고, 중요한 방만 꼼꼼하게 설정할 수 있어요.</p><div class="room-ai-presets"><button class="${config.mode === "inherit" ? "selected" : ""}" onclick="setRoomAiMode('inherit')">내 기본 설정</button><button class="${config.mode === "off" ? "selected" : ""}" onclick="setRoomAiMode('off')">AI 끄기</button><button class="${config.mode === "light" ? "selected" : ""}" onclick="setRoomAiMode('light')">친한 사이 · 최소</button><button class="${config.mode === "careful" ? "selected" : ""}" onclick="setRoomAiMode('careful')">중요 대화 · 꼼꼼</button></div>${config.mode === "off" ? `<small>이 방에서는 전송 검사와 AI 제안을 하지 않아요.</small>` : `<div class="room-ai-checks">${checks.map(([key, label]) => `<label><input type="checkbox" ${config.checks[key] !== false ? "checked" : ""} onchange="toggleRoomAiCheck('${key}',this.checked)"><span>${label}</span></label>`).join("")}</div>`}<button class="room-muted-action" data-room-mute aria-pressed="${muted}" onclick="toggleRoomMute()">${muted ? "이 채팅방 알림 켜기" : "이 채팅방 알림 끄기"}</button><button class="danger-action" onclick="leaveRoom()">채팅방 나가기</button></div>`,
+    `<div class="room-ai-settings"><span>이 채팅방만</span><h2>AI 도움 범위</h2><p>친한 친구 방은 최소 개입으로 두고, 중요한 방만 꼼꼼하게 설정할 수 있어요.</p><div class="room-ai-presets"><button class="${config.mode === "inherit" ? "selected" : ""}" onclick="setRoomAiMode('inherit')">내 기본 설정</button><button class="${config.mode === "off" ? "selected" : ""}" onclick="setRoomAiMode('off')">AI 끄기</button><button class="${config.mode === "light" ? "selected" : ""}" onclick="setRoomAiMode('light')">친한 사이 · 최소</button><button class="${config.mode === "careful" ? "selected" : ""}" onclick="setRoomAiMode('careful')">중요 대화 · 꼼꼼</button></div>${config.mode === "off" ? `<small>이 방에서는 전송 검사와 AI 제안을 하지 않아요.</small>` : `<div class="room-ai-checks">${checks.map(([key, label]) => `<label><input type="checkbox" ${config.checks[key] !== false ? "checked" : ""} onchange="toggleRoomAiCheck('${key}',this.checked)"><span>${label}</span></label>`).join("")}</div>`}<button class="room-muted-action" data-room-mute aria-pressed="${!muted}" onclick="toggleRoomMute()">${muted ? "알림 꺼짐" : "알림 켜짐"}</button><button class="danger-action" onclick="leaveRoom()">채팅방 나가기</button></div>`,
   );
 }
 function setRoomAiMode(mode) {
@@ -999,7 +999,7 @@ async function toggleRoomMute() {
     setRoomMutedState(id, result.notifications_muted);
     const key = roomPreferenceKey('muted', id);
     if (result.notifications_muted) localStorage.setItem(key, '1'); else localStorage.removeItem(key);
-    if (roomId === id) closePopup();
+
   } catch {
     if (signedInId === user) alert('채팅방 알림 설정을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
   } finally {
@@ -2325,13 +2325,14 @@ async function removeMessage(id) {
   }
 }
 function popup(inner) {
+  document.querySelectorAll(".modal").forEach(modal => modal.remove());
   document.body.insertAdjacentHTML(
     "beforeend",
     `<div class="modal" onclick="if(event.target===this){if(pendingSend){editPendingSend()}else this.remove()}"><section>${inner}</section></div>`,
   );
 }
 function closePopup() {
-  document.querySelector(".modal")?.remove();
+  document.querySelectorAll(".modal").forEach(modal => modal.remove());
 }
 function passwordField(id, placeholder, attributes = "") {
   return `<span class="password-field"><input id="${id}" type="password" ${attributes} placeholder="${placeholder}"><button type="button" class="password-visibility" aria-label="비밀번호 보기" title="비밀번호 보기" onclick="togglePasswordVisibility('${id}',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.7 12s3.3-5.3 9.3-5.3S21.3 12 21.3 12 18 17.3 12 17.3 2.7 12 2.7 12Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></span>`;
@@ -2602,7 +2603,7 @@ async function saveAppointment(id = "") {
   }
 }
 function openChatMore() {
-  popup(`<div class="chat-more-sheet"><span>채팅방 도구</span><h2>무엇을 할까요?</h2><p>모바일에서도 약속, 공동 확인, 회고와 방 설정을 모두 사용할 수 있어요.</p><div><button data-room-mute aria-pressed="${isRoomMuted(roomId)}" onclick="toggleRoomMute()">${isRoomMuted(roomId) ? "이 채팅방 알림 켜기" : "이 채팅방 알림 끄기"}</button><button onclick="closePopup();newAppointment()">◷ 약속 잡기</button><button onclick="closePopup();newAgreement()">✓ 공동 확인 만들기</button><button onclick="closePopup();newReflection()">↻ 회고 카드</button><button onclick="closePopup();roomSettings()">⚙ 채팅방 설정</button></div><button class="quiet" onclick="closePopup()">닫기</button></div>`);
+  popup(`<div class="chat-more-sheet"><span>채팅방 도구</span><h2>무엇을 할까요?</h2><p>모바일에서도 약속, 공동 확인, 회고와 방 설정을 모두 사용할 수 있어요.</p><div><button onclick="closePopup();newAppointment()">◷ 약속 잡기</button><button onclick="closePopup();newAgreement()">✓ 공동 확인 만들기</button><button onclick="closePopup();newReflection()">↻ 회고 카드</button><button onclick="closePopup();roomSettings()">⚙ 채팅방 설정</button></div><button class="quiet" onclick="closePopup()">닫기</button></div>`);
 }
 function newReflection() {
   popup(
