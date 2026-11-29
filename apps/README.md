@@ -44,4 +44,4 @@ CI runs the existing server/frontend checks, invite/prompt/download-button and n
 
 ## Official app logo
 
-The user-provided original is apps/shared/icon.png. Windows 1.1.1 and Android 1.2.1 (code 4) use the same artwork. BuildIcons.ps1 preserves its aspect ratio when creating web and installed app icons.
+The user-provided original is apps/shared/icon.png. Windows 1.1.2 and Android 1.2.1 (code 4) use the same artwork. BuildIcons.ps1 preserves its aspect ratio when creating web and installed app icons.
